@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sina Store | سینا ستۆر ⌚🕶️</title>
+    <!-- زیاکردنی فونتی Montserrat بە تایبەت بۆ ناونیشانەکە -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1a0b2e;
+            color: #ffffff;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        .hero-section {
+            background: #110520;
+            text-align: center;
+            padding: 40px 20px 20px;
+            border-bottom: 2px solid #25f4ee;
+            position: relative;
+        }
+
+        .logo-box {
+            width: 100px;
+            height: 100px;
+            background: #1a0b2e;
+            border: 3px solid #25f4ee;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 15px;
+            overflow: hidden;
+        }
+
+        .logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* گۆڕینی فونتی ناونیشانی SINA STORE */
+        .store-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 38px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-shadow: 0 0 10px #25f4ee, 0 0 20px #25f4ee, -2px -2px 0px #fe2c55, 2px 2px 0px #25f4ee;
+        }
+
+        .store-tagline {
+            color: #d8b4fe;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .social-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .instagram { background: #e1306c; }
+        .tiktok { background: #000000; border: 1px solid #25f4ee; }
+        .phone-btn-header { background: #25d366; }
+
+        .admin-login-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #26123d;
+            color: #25f4ee;
+            border: 1px solid #25f4ee;
+            padding: 6px 14px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .admin-panel {
+            display: none;
+            background: #26123d;
+            border: 2px solid #25f4ee;
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: right;
+        }
+
+        .admin-section {
+            border-bottom: 1px solid #3b1c5a;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .admin-panel input, .admin-panel select {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0 10px;
+            background: #110520;
+            border: 1px solid #3b1c5a;
+            color: #fff;
+            border-radius: 6px;
+        }
+
+        .admin-panel button {
+            background: #25f4ee;
+            color: #110520;
+            border: none;
+            padding: 8px 15px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .phone-manage-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #110520;
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+
+        .del-phone-btn {
+            background: #fe2c55 !important;
+            color: #fff !important;
+            width: auto !important;
+            padding: 3px 8px !important;
+            font-size: 11px;
+        }
+
+        .controls-wrapper {
+            max-width: 1000px;
+            margin: 25px auto 15px;
+            padding: 0 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #26123d;
+            color: #ffffff;
+            border: 1px solid #3b1c5a;
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .filter-btn.active {
+            background: #25f4ee;
+            color: #110520;
+            border-color: #25f4ee;
+        }
+
+        .sort-container select {
+            background: #26123d;
+            color: #25f4ee;
+            border: 1px solid #25f4ee;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .main-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .product-card {
+            background: #26123d;
+            border: 1px solid #3b1c5a;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: #110520;
+        }
+
+        .product-badge {
+            background: #fe2c55;
+            color: #ffffff;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 8px 0 4px;
+        }
+
+        .product-name {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .order-btn {
+            width: 100%;
+            background: #25f4ee;
+            color: #000;
+            padding: 8px;
+            border-radius: 8px;
+            border: none;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .phone-dropdown-menu {
+            display: none;
+            margin-top: 6px;
+            background: #110520;
+            border: 1px solid #25f4ee;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .phone-dropdown-menu.active {
+            display: block;
+        }
+
+        .phone-dropdown-menu a {
+            display: block;
+            padding: 8px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 12px;
+            text-align: center;
+            border-bottom: 1px solid #26123d;
+        }
+
+        .phone-dropdown-menu a:hover {
+            background: #25f4ee;
+            color: #000;
+        }
+
+        .delete-card-btn {
+            display: none;
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            background: #fe2c55;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .footer-info {
+            text-align: center;
+            margin-top: 40px;
+            padding: 15px;
+            border-top: 1px solid #26123d;
+            color: #b3a1cf;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero-section">
+        <button class="admin-login-btn" onclick="openAdmin()">🔐 بەڕێوەبەر</button>
+
+        <div class="logo-box">
+            <img src="logo.jpg" alt="Logo">
+        </div>
+        <h1 class="store-title">SINA STORE</h1>
+        <p class="store-tagline">تایبەت بە شازترین کاتژمێر و چاویلکەکان ⌚🕶️</p>
+
+        <div class="social-container">
+            <a href="https://www.instagram.com/sinastore18" target="_blank" class="social-btn instagram">ئینستاگرام</a>
+            <a href="https://www.tiktok.com/@sinastore18" target="_blank" class="social-btn tiktok">تیکتۆک</a>
+            <div id="headerPhoneList" style="display:inline-flex; gap:10px; flex-wrap:wrap;"></div>
+        </div>
+    </div>
+
+    <!-- پانێڵی بەڕێوەبەر -->
+    <div id="adminPanel" class="admin-panel">
+        <h3 style="color: #25f4ee; margin-bottom: 15px; text-align: center;">⚙️ پانێڵی بەڕێوەبەر</h3>
+
+        <!-- 1. ژمارەکان -->
+        <div class="admin-section">
+            <h4 style="color: #25f4ee; margin-bottom: 8px;">📞 بەڕێوەبردنی ژمارەکان:</h4>
+            <div id="adminPhoneContainer"></div>
+            <input type="text" id="newPhoneInput" placeholder="ژمارەی نوێ بنووسە (نموونە: 07701234567)">
+            <button onclick="addPhoneNumber()" style="background: #25d366; color: #fff;">➕ زیادکردنی ژمارە</button>
+        </div>
+
+        <!-- 2. بەرهەم -->
+        <div class="admin-section">
+            <h4 style="color: #25f4ee; margin-bottom: 8px;">➕ زیادکردنی بەرهەمی نوێ:</h4>
+            <input type="text" id="pName" placeholder="ناوی بەرهەم">
+            <select id="pCategory">
+                <option value="watch">کاتژمێر ⌚</option>
+                <option value="glasses">چاوێلکە 🕶️</option>
+            </select>
+            <input type="file" id="pImgFile" accept="image/*">
+            <button onclick="addNewProduct()">تۆمارکردنی بەرهەم 🚀</button>
+        </div>
+
+        <p style="font-size: 11px; color: #d8b4fe; text-align: center;">💡 بۆ کەمکردنی (سڕینەوەی) بەرهەم، دوگمەی سووری "سڕینەوە" لەسەر خودی کارتەکان دەرباز بووە.</p>
+    </div>
+
+    <!-- ڕێکخستن و فلتەر -->
+    <div class="controls-wrapper">
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filterItems('all', this)">هەموو کاڵاکان ✨</button>
+            <button class="filter-btn" onclick="filterItems('watch', this)">کاتژمێرەکان ⌚</button>
+            <button class="filter-btn" onclick="filterItems('glasses', this)">چاویلکەکان 🕶️</button>
+        </div>
+
+        <div class="sort-container">
+            <select id="sortSelect" onchange="sortProducts()">
+                <option value="oldest">کۆنترین بابەت ⌛</option>
+                <option value="newest">نوێترین بابەت 🆕</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="products-grid" id="productsGrid">
+            
+            <!-- 1 -->
+            <div class="product-card" data-category="watch" data-id="1">
+                <button class="delete-card-btn" onclick="deleteCard(this)">سڕینەوە 🗑️</button>
+                <img src="1.jpg" class="product-img">
+                <div>
+                    <span class="product-badge">کاتژمێر ⌚</span>
+                    <h3 class="product-name">کاتژمێری MAIMASHI Skeleton</h3>
+                    <button class="order-btn" onclick="toggleMenu(this)">داواکردن بە واتسئەپ 💬</button>
+                    <div class="phone-dropdown-menu"></div>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="product-card" data-category="watch" data-id="2">
+                <button class="delete-card-btn" onclick="deleteCard(this)">سڕینەوە 🗑️</button>
+                <img src="2.jpg" class="product-img">
+                <div>
+                    <span class="product-badge">کاتژمێر ⌚</span>
+                    <h3 class="product-name">کاتژمێری LONGINES Swiss</h3>
+                    <button class="order-btn" onclick="toggleMenu(this)">داواکردن بە واتسئەپ 💬</button>
+                    <div class="phone-dropdown-menu"></div>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="product-card" data-category="watch" data-id="3">
+                <button class="delete-card-btn" onclick="deleteCard(this)">سڕینەوە 🗑️</button>
+                <img src="3.jpg" class="product-img">
+                <div>
+                    <span class="product-badge">کاتژمێر ⌚</span>
+                    <h3 class="product-name">کاتژمێری HUGO BOSS Classic</h3>
+                    <button class="order-btn" onclick="toggleMenu(this)">داواکردن بە واتسئەپ 💬</button>
+                    <div class="phone-dropdown-menu"></div>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="product-card" data-category="watch" data-id="4">
+                <button class="delete-card-btn" onclick="deleteCard(this)">سڕینەوە 🗑️</button>
+                <img src="4.jpg" class="product-img">
+                <div>
+                    <span class="product-badge">کاتژمێر ⌚</span>
+                    <h3 class="product-name">کاتژمێری POEDAGAR Starry Dial</h3>
+                    <button class="order-btn" onclick="toggleMenu(this)">داواکردن بە واتسئەپ 💬</button>
+                    <div class="phone-dropdown-menu"></div>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="product-card" data-category="glasses" data-id="5">
+                <button class="delete-card-btn" onclick="deleteCard(this)">سڕینەوە 🗑️</button>
+                <img src="5.jpg" class="product-img">
+                <div>
+                    <span class="product-badge">چاوێلکە 🕶️</span>
+                    <h3 class="product-name">چاوێلکەی MAYBACH Luxury</h3>
+                    <button class="order-btn" onclick="toggleMenu(this)">داواکردن بە واتسئەپ 💬</button>
+                    <div class="phone-dropdown-menu"></div>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="product-card" data-category="glasses" data-id="6">
+                <button class="delete-card-btn" onclick="deleteCard(this)">سڕینەوە 🗑️</button>
+                <img src="6.jpg" class="product-img">
+                <div>
+                    <span class="product-badge">چاوێلکە 🕶️</span>
+                    <h3 class="product-name">چاوێلکەی RAY-BAN Collection</h3>
+                    <button class="order-btn" onclick="toggleMenu(this)">داواکردن بە واتسئەپ 💬</button>
+                    <div class="phone-dropdown-menu"></div>
+                </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="product-card" data-category="glasses" data-id="7">
+                <button class="delete-card-btn" onclick="deleteCard(this)">سڕینەوە 🗑️</button>
+                <img src="7.jpg" class="product-img">
+                <div>
+                    <span class="product-badge">چاوێلکە 🕶️</span>
+                    <h3 class="product-name">چاوێلکەی CÉLINE Gold Oval</h3>
+                    <button class="order-btn" onclick="toggleMenu(this)">داواکردن بە واتسئەپ 💬</button>
+                    <div class="phone-dropdown-menu"></div>
+                </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="product-card" data-category="glasses" data-id="8">
+                <button class="delete-card-btn" onclick="deleteCard(this)">سڕینەوە 🗑️</button>
+                <img src="8.jpg" class="product-img">
+                <div>
+                    <span class="product-badge">چاوێلکە 🕶️</span>
+                    <h3 class="product-name">چاوێلکەی CÉLINE Brown Lens</h3>
+                    <button class="order-btn" onclick="toggleMenu(this)">داواکردن بە واتسئەپ 💬</button>
+                    <div class="phone-dropdown-menu"></div>
+                </div>
+            </div>
+
+            <!-- 9 -->
+             <div class="product-card" data-category="glasses" data-id="9">
+                <button class="delete-card-btn" onclick="deleteCard(this)">سڕینەوە 🗑️</button>
+                <img src="9.jpg" class="product-img">
+                <div>
+                    <span class="product-badge">چاوێلکە 🕶️</span>
+                    <h3 class="product-name">چاوێلکەی MIU MIU Rimless Black</h3>
+                    <button class="order-btn" onclick="toggleMenu(this)">داواکردن بە واتسئەپ 💬</button>
+                    <div class="phone-dropdown-menu"></div>
+                </div>
+            </div>
+
+            <!-- 10 -->
+            <div class="product-card" data-category="glasses" data-id="10">
+                <button class="delete-card-btn" onclick="deleteCard(this)">سڕینەوە 🗑️</button>
+                <img src="10.jpg" class="product-img">
+                <div>
+                    <span class="product-badge">چاوێلکە 🕶️</span>
+                    <h3 class="product-name">چاوێلکەی GUCCI Black Aviator</h3>
+                    <button class="order-btn" onclick="toggleMenu(this)">داواکردن بە واتسئەپ 💬</button>
+                    <div class="phone-dropdown-menu"></div>
+                </div>
+            </div>
+
+            <!-- 11 -->
+            <div class="product-card" data-category="watch" data-id="11">
+                <button class="delete-card-btn" onclick="deleteCard(this)">سڕینەوە 🗑️</button>
+                <img src="11.jpg" class="product-img">
+                <div>
+                    <span class="product-badge">کاتژمێر ⌚</span>
+                    <h3 class="product-name">کاتژمێری SKMEI Classic</h3>
+                    <button class="order-btn" onclick="toggleMenu(this)">داواکردن بە واتسئەپ 💬</button>
+                    <div class="phone-dropdown-menu"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer-info">
+        <p id="footerPhoneText">📱 پەیوەندی: ...</p>
+        <p style="margin-top: 5px;">Sina Store © 2026 - هەموو مافەکانی پارێزراوە</p>
+    </div>
+
+    <script>
+        var phoneNumbers = ["07705563334", "07707767772"];
+        var isAdmin = false;
+        var nextProductId = 12;
+
+        function formatPhone(phone) {
+            var clean = phone.replace(/\s+/g, '');
+            if (clean.startsWith('0')) {
+                clean = '964' + clean.substring(1);
+            }
+            return clean;
+        }
+
+        function refreshAllPhoneViews() {
+            var headerDiv = document.getElementById('headerPhoneList');
+            headerDiv.innerHTML = '';
+            for (var i = 0; i < phoneNumbers.length; i++) {
+                var p = phoneNumbers[i];
+                headerDiv.innerHTML += '<a href="https://wa.me/' + formatPhone(p) + '" target="_blank" class="social-btn phone-btn-header">📱 ' + p + '</a>';
+            }
+
+            document.getElementById('footerPhoneText').innerText = "📱 پەیوەندی: " + phoneNumbers.join(' | ');
+
+            var adminDiv = document.getElementById('adminPhoneContainer');
+            adminDiv.innerHTML = '';
+            for (var j = 0; j < phoneNumbers.length; j++) {
+                var num = phoneNumbers[j];
+                adminDiv.innerHTML += '<div class="phone-manage-item"><span>' + num + '</span><button class="del-phone-btn" onclick="removePhone(' + j + ')">سڕینەوە</button></div>';
+            }
+
+            var cards = document.querySelectorAll('.product-card');
+            for (var k = 0; k < cards.length; k++) {
+                var pName = cards[k].querySelector('.product-name').innerText;
+                var menu = cards[k].querySelector('.phone-dropdown-menu');
+                menu.innerHTML = '';
+
+                for (var m = 0; m < phoneNumbers.length; m++) {
+                    var ph = phoneNumbers[m];
+                    var msg = encodeURIComponent("سڵاو، داوای ئەم بەرهەمە دەکەم: " + pName);
+                    menu.innerHTML += '<a href="https://wa.me/' + formatPhone(ph) + '?text=' + msg + '" target="_blank">واتسئەپ ' + (m + 1) + ': ' + ph + '</a>';
+                }
+            }
+        }
+        function toggleMenu(btn) {
+            var menu = btn.nextElementSibling;
+            var allMenus = document.querySelectorAll('.phone-dropdown-menu');
+            
+            for (var i = 0; i < allMenus.length; i++) {
+                if (allMenus[i] !== menu) {
+                    allMenus[i].classList.remove('active');
+                }
+            }
+            menu.classList.toggle('active');
+        }
+
+        function openAdmin() {
+            var user = prompt("ناوی بەکارهێنەر:");
+            var pass = prompt("پاسوۆرد:");
+            
+            if (user === "sina.store" && pass === "sina1212-") {
+                alert("بەخێربێیت!");
+                isAdmin = true;
+                document.getElementById('adminPanel').style.display = 'block';
+                var btns = document.querySelectorAll('.delete-card-btn');
+                for (var i = 0; i < btns.length; i++) {
+                    btns[i].style.display = 'block';
+                }
+            } else {
+                alert("پاسوۆرد یان ناوی بەکارهێنەر هەڵەیە!");
+            }
+        }
+
+        function removePhone(index) {
+            if (phoneNumbers.length <= 1) {
+                alert("نابێت لە 1 ژمارە کەمتر بێت!");
+                return;
+            }
+            phoneNumbers.splice(index, 1);
+            refreshAllPhoneViews();
+        }
+
+        function addPhoneNumber() {
+            var val = document.getElementById('newPhoneInput').value.trim();
+            if (!val) {
+                alert("تکایە ژمارەیەک بنووسە!");
+                return;
+            }
+            phoneNumbers.push(val);
+            document.getElementById('newPhoneInput').value = '';
+            refreshAllPhoneViews();
+            alert("ژمارەی نوێ بە سەرکەوتوویی زیادکرا!");
+        }
+
+        function deleteCard(btn) {
+            if (confirm("دڵنیایت لە سڕینەوەی ئەم بەرهەمە؟")) {
+                btn.parentElement.remove();
+            }
+        }
+
+        function addNewProduct() {
+            var name = document.getElementById('pName').value;
+            var cat = document.getElementById('pCategory').value;
+            var fileInput = document.getElementById('pImgFile');
+
+            if (!name || fileInput.files.length === 0) {
+                alert("تکایە ناوی بەرهەم و وێنەکەی هەڵبژێرە!");
+                return;
+            }
+
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                var badge = cat === 'watch' ? 'کاتژمێر ⌚' : 'چاوێلکە 🕶️';
+                var div = document.createElement('div');
+                div.className = 'product-card';
+                div.setAttribute('data-category', cat);
+                div.setAttribute('data-id', nextProductId++);
+                
+                var displayStyle = isAdmin ? 'block' : 'none';
+
+                div.innerHTML = `
+                    <button class="delete-card-btn" style="display:${displayStyle}" onclick="deleteCard(this)">سڕینەوە 🗑️</button>
+                    <img src="${e.target.result}" class="product-img">
+                    <div>
+                        <span class="product-badge">${badge}</span>
+                        <h3 class="product-name">${name}</h3>
+                        <button class="order-btn" onclick="toggleMenu(this)">داواکردن بە واتسئەپ 💬</button>
+                        <div class="phone-dropdown-menu"></div>
+                    </div>
+                `;
+
+                document.getElementById('productsGrid').appendChild(div);
+                document.getElementById('pName').value = '';
+                fileInput.value = '';
+                
+                refreshAllPhoneViews();
+                sortProducts();
+                alert("بەرهەمەکە بە سەرکەوتوویی زیادکرا! 🚀");
+            };
+            reader.readAsDataURL(fileInput.files[0]);
+        }
+
+        function filterItems(category, btn) {
+            var btns = document.querySelectorAll('.filter-btn');
+            for (var i = 0; i < btns.length; i++) {
+                btns[i].classList.remove('active');
+            }
+            btn.classList.add('active');
+            var cards = document.querySelectorAll('.product-card');
+            for (var j = 0; j < cards.length; j++) {
+                var cardCat = cards[j].getAttribute('data-category');
+                if (category === 'all' || cardCat === category) {
+                    cards[j].style.display = 'flex';
+                } else {
+                    cards[j].style.display = 'none';
+                }
+            }
+        }
+
+        function sortProducts() {
+            var grid = document.getElementById('productsGrid');
+            var cards = Array.from(grid.getElementsByClassName('product-card'));
+            var sortValue = document.getElementById('sortSelect').value;
+
+            cards.sort(function(a, b) {
+                var idA = parseInt(a.getAttribute('data-id'));
+                var idB = parseInt(b.getAttribute('data-id'));
+
+                if (sortValue === 'newest') {
+                    return idB - idA;
+                } else {
+                    return idA - idB;
+                }
+            });
+
+            cards.forEach(function(card) {
+                grid.appendChild(card);
+            });
+        }
+
+        window.onload = function() {
+            refreshAllPhoneViews();
+        };
+    </script>
+</body>
+</html>
